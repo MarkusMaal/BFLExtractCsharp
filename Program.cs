@@ -1,5 +1,4 @@
-﻿using System.Security.Cryptography;
-using System.Text;
+﻿using System.Text;
 using ICSharpCode.SharpZipLib.GZip;
 
 namespace BFLExtractCsharp;
