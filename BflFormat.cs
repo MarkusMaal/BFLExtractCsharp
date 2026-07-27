@@ -6,25 +6,33 @@ public class BflFormat
 {
     private List<FileEntry> FileEntries { get; } = [];
     
-    public BflFormat(Stream ds, string outputDir)
+    public BflFormat(Stream ds, string outputDir, int headerSize = 8)
     {
-        const int headerSize = 8;
         var buf = new byte[8];
         ds.ReadExactly(buf);
         var header1 = new BflHeader
         {
-            Magic = Encoding.ASCII.GetString(buf.Take(4).ToArray()),
-            TotalSize =  BitConverter.ToUInt32(buf, 4),
+            Magic = "",
+            TotalSize = (uint)ds.Length
         };
-        if (header1.Magic != "CMPR")
+        if (headerSize == 8)
         {
-            throw new FormatException("Format magic is incorrect: expected 'CMPR', got '" + header1.Magic + "'");
+            header1 = new BflHeader
+            {
+                Magic = Encoding.ASCII.GetString(buf.Take(4).ToArray()),
+                TotalSize = BitConverter.ToUInt32(buf, 4),
+            };
+            if (header1.Magic != "CMPR")
+            {
+                throw new FormatException("Format magic is incorrect: expected 'CMPR', got '" + header1.Magic + "'");
+            }
         }
+
         ds.Position = header1.TotalSize + headerSize - 4;
         buf = new byte[4];
         ds.ReadExactly(buf);
         var pointer = BitConverter.ToUInt32(buf, 0);
-        ds.Position = pointer + 8;
+        ds.Position = pointer + headerSize;
         var idx = 0;
         while (ds.Position < ds.Length - 4)
         {
