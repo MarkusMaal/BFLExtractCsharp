@@ -1,6 +1,6 @@
 # BFLExtractCsharp
 
-This is an implementation of a BFL extractor for use with Colin McRae Rally 2.0 game files written in C# programming language and it also includes a BFL pattern for use in ImHex hex editor.
+This is an implementation of a BFL extractor for use with Colin McRae Rally 2.0 (PC) game files written in C# programming language and it also includes a BFL pattern for use in ImHex hex editor.
 
 **Note**: Sounds/surface.bfl extraction is not supported yet.
 
