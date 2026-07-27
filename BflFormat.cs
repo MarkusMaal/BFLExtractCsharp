@@ -33,7 +33,6 @@ public class BflFormat
         ds.ReadExactly(buf);
         var pointer = BitConverter.ToUInt32(buf, 0);
         ds.Position = pointer + headerSize;
-        var idx = 0;
         while (ds.Position < ds.Length - 4)
         {
             buf = new byte[0xC];
@@ -41,7 +40,6 @@ public class BflFormat
             var size = BitConverter.ToUInt32(buf, 0);
             var offset = BitConverter.ToUInt32(buf, 4);
             var strLen = BitConverter.ToUInt32(buf, 8);
-            idx++;
             while (strLen % 4 != 0)
             {
                 strLen++;

@@ -5,14 +5,14 @@ namespace BFLExtractCsharp;
 
 internal abstract class Program
 {
-    private static void Main(string[] args)
+    private static int Main(string[] args)
     {
         foreach (var arg in args)
         {
             if (!File.Exists(arg))
             {
                 Console.WriteLine("File not found: {0}", arg);
-                return;
+                return 1;
             }
             Stream decompressed = new MemoryStream();
             Console.WriteLine("Decompressing...");
@@ -34,5 +34,7 @@ internal abstract class Program
             if (!Directory.Exists(outDir)) Directory.CreateDirectory(outDir);
             _ = new BflFormat(decompressed, outDir, headerSize);
         }
+
+        return 0;
     }
 }
