@@ -26,6 +26,7 @@ internal abstract class Program
                 decompressed = File.OpenRead(arg);
             }
             var buff = new byte[4];
+            decompressed.Position = 0;
             decompressed.ReadExactly(buff);
             var magic = Encoding.ASCII.GetString(buff);
             var headerSize = magic == "CMPR" ? 8 : 0;
