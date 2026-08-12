@@ -46,6 +46,6 @@ To import these to ImHex, do the following:
 
 ## Credits
 
-* [AdTec224/BFLExtract](https://github.com/AdTec224/BFLExtract) - the original C++ version
+* [AdTec224/BFLExtract](https://github.com/AdTec224/BFLExtract) - the original C version
 * [CMR2Decomp/CMR2Decomp](https://github.com/CMR2Decomp/CMR2Decomp) - BFL.h (format reference)
 * [icsharpcode/SharpZipLib](https://github.com/icsharpcode/SharpZipLib) - GZip library for C#
